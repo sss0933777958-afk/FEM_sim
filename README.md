@@ -33,7 +33,7 @@ Maxwell 專案與匯出的場（`.fld`）放在 repo 外：`D:\Maxwell_sim\<mode
 | `function/` | 校正用函式 |
 | `data/` | 校正結果 `.mat`（只留定案版）；Force 包放定案圖的資料 |
 | `results/` | 校正結果 PDF |
-| `utils/scripts/<model>/`、`utils/data/<model>/` | 額外分析的計算腳本與結果（依模型分夾） |
+| `utils/scripts/<model>/`、`utils/data/<model>/` | 額外分析的計算腳本與結果（依模型分夾；`utils/data/` 不進 git） |
 | `plot/` | 只做繪圖的腳本 |
 | `figures/<model>/<極型>/` | 定案圖（草稿在 `figures/<model>/_draft/`，不進 git） |
 

@@ -19,13 +19,14 @@ config/<model>/[<geom>/]mt_constants.m   幾何 + 物理常數 + 路由旗標（
 function/                                校正求解函式（只放 main 用的）
 main/                                    driver：只改頂部旗標
 utils/scripts/<model>/                   額外計算的腳本：讀 .mat → 算 → 存 utils/data/<model>/
-utils/data/<model>/                      額外計算的結果 .mat
+utils/data/<model>/                      額外計算的結果 .mat（不進 git）
 plot/<model>/                            繪圖腳本（只 load .mat → 出圖）
 data/<model>/                            Flux：校正結果 .mat（只留定案版）
                                          Force：定案圖的資料 <圖名>.mat
 results/<model>/{single,eighteen}/       結果 PDF（single = USE_BIAS false、eighteen = true）
 figures/<model>/<極型>/                   定案圖（hexapole / single_pole / pair_pole）
 figures/<model>/_draft/                   草稿圖（不進 git）
+                                         兩個校正包的 figures/、plot/ 整包不進 git
 common_path/                             路徑 resolver
 ```
 

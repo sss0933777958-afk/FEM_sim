@@ -9,7 +9,7 @@ config/<model>/[<geom>/]   模型設定與幾何（R_act、Pc_base、sensor、�
 function/                  校正求解函式
 main/main.m                driver（頂部旗標切換 model / variant / base / USE_BIAS）
 utils/scripts/<model>/      額外計算的腳本：讀校正 .mat → 運算 → 存到 utils/data/<model>/
-utils/data/<model>/         額外計算的結果 .mat
+utils/data/<model>/         額外計算的結果 .mat（不進 git；定案圖要用的資料抽到 data/）
 plot/                       只做繪圖的腳本
 common_path/                路徑 resolver
 data/<model>/               Flux 包：校正結果 .mat，只留最終定案的版本（自描述：結果 + 設定條件）
@@ -18,6 +18,7 @@ results/<model>/{single,eighteen}/   PDF（single = USE_BIAS false、eighteen = 
 figures/<model>/<極型>/       定案圖檔：Maxwell 依極型分 hexapole / single_pole / pair_pole，不分 current / voltage、
                             不分 single / eighteen
 figures/<model>/_draft/       草稿圖（不進 git，見 figure-style.md 出圖流程）
+                            兩個校正包的 figures/、plot/ 整包不進 git（浮動檔案，只留本機）
 ```
 
 資料流：`main + function`（校正 → `data/`）→ `utils/scripts/<model>/`（運算 → `utils/data/<model>/`）→ `plot/`（→ `figures/`）。
