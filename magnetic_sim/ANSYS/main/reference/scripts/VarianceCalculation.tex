@@ -1,0 +1,168 @@
+% Variance of delta l_hat (transcribed from VarianceCalculation.pdf, C.-H. Menq) with a section heading added
+% Compile: xelatex VarianceCalculation.tex   (xelatex needed for the Chinese heading)
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{fontspec}
+\newfontfamily\cjk{Noto Serif CJK TC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\lh}{\hat{\ell}}
+\newcommand{\dl}{\delta\hat{\ell}}
+\newcommand{\lo}{\hat{\ell}_o}
+\newcommand{\pl}{\mathbf{p}_i/\hat{\ell}}
+
+\begin{document}
+
+\section*{{\cjk 一.} First-Order Expansion, with Simplification}
+
+\[
+J(\lh)=\sum_{j=1}^{N_I}\left\{\sum_{i=1}^{N_c}\big(\mathbf S^T(\pl)\,\mathbf b_{ij}\big)^T\big(\mathbf W(\lh)\big)^{-1}\sum_{i=1}^{N_c}\big(\mathbf S^T(\pl)\,\mathbf b_{ij}\big)\right\};\quad \mathbf S(\pl)\ \text{is } 3\times6.
+\]
+\[
+\mathbf W(\lh)=\sum_{i=1}^{N_c}\mathbf S^T(\pl)\,\mathbf S(\pl)
+\]
+
+Let $\lo$ be the value of $\dl$ that minimizes $J$. Now a small $3\times1$ measurement noise $\mathbf n_{ij}$, each element of which is a zero-mean independent random signal with the same variance $\sigma_n^2$, is added to $\mathbf b_{ij}$, and a cost function, approximated around $\lo$, is represented as follows:
+
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle J(\lo+\dl)=\sum_{j=1}^{N_I}\Bigg\{\sum_{i=1}^{N_c}\Big(\mathbf S_{o,i}^T(\mathbf b_{ij}+\mathbf n_{ij})+\dl\,(\mathbf S'_{o,i})^T\mathbf b_{ij}\Big)^T\big(\mathbf W_o^{-1}-\dl\,\mathbf D_o\big)\sum_{i=1}^{N_c}\Big(\mathbf S_{o,i}^T(\mathbf b_{ij}+\mathbf n_{ij})+\dl\,(\mathbf S'_{o,i})^T\mathbf b_{ij}\Big)\Bigg\},$}
+\end{center}
+
+where $\dl$ is a small scalar and
+\[
+\mathbf S_{o,i}=\mathbf S(\mathbf p_i/\lo);\qquad
+\mathbf S'_{o,i}=\frac{\partial\mathbf S(\pl)}{\partial\lh}\bigg|_{\lh=\lo};\qquad
+\mathbf W_o^{-1}=\big(\mathbf W(\lo)\big)^{-1};
+\]
+\[
+\mathbf D_o=-\frac{\partial\big(\mathbf W(\lh)\big)^{-1}}{\partial\lh}\bigg|_{\lh=\lo}
+=\mathbf W_o^{-1}\left(\frac{\partial\big(\mathbf W(\lh)\big)}{\partial\lh}\bigg|_{\lh=\lo}\right)\mathbf W_o^{-1};
+\]
+\[
+\mathbf W_o'=\frac{\partial\big(\mathbf W(\lh)\big)}{\partial\lh}\bigg|_{\lh=\lo}
+=\sum_{i=1}^{N_c}\Big[(\mathbf S'_{o,i})^T\mathbf S_{o,i}+\mathbf S_{o,i}^T\mathbf S'_{o,i}\Big];
+\]
+\[
+\mathbf D_o=\mathbf W_o^{-1}\mathbf W_o'\mathbf W_o^{-1}.
+\]
+
+Find $\dl$ (mean and variance) that minimizes $J(\lo+\dl)$.
+
+To find the optimal scalar $\dl$ that minimizes the perturbed cost function $J(\lo+\dl)$, we perform a first-order optimization around the noise-free optimal point $\lo$. To simplify the equations, define the following grouped deterministic and noise vector signals for each index $j$:
+\[
+\mathbf s_{oj}=\sum_{i=1}^{N_c}\mathbf S_{o,i}^T\mathbf b_{ij};\qquad
+\mathbf s_{nj}=\sum_{i=1}^{N_c}\mathbf S_{o,i}^T\mathbf n_{ij};\qquad
+\mathbf s'_{oj}=\sum_{i=1}^{N_c}(\mathbf S'_{o,i})^T\mathbf b_{ij}.
+\]
+
+\textbf{Variance of $\dl$:} To first order in the measurement noise, the random fluctuation around the mean is dominated by the linear term:
+\[
+\dl-E\big[\dl\big]\approx
+\frac{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf s_{nj}}
+{\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}\Big]}
+\]
+
+Computing the variance by squaring and taking the expectation leads to the final compact expression:
+\[
+Var\big(\dl\big)\approx
+\frac{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o\mathbf W_o\mathbf D_o\mathbf s_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}\Big)}
+{\Big(\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}\Big]\Big)^2}\,\sigma_n^2
+\]
+
+Taking the square root gives the standard deviation:
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \sigma_{\dl}=\sqrt{Var\big(\dl\big)}\approx\underbrace{\frac{\sqrt{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o\mathbf W_o\mathbf D_o\mathbf s_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}\Big)}}{\left|\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}\Big]\right|}}_{\eta_{\hat\ell}}\,\sigma_n$}
+\end{center}
+
+
+\section*{{\cjk 二.} First-Order Expansion, without Simplification}
+
+The same first-order expansions of $\mathbf S$ and $\mathbf W^{-1}$ around $\lo$ are used, but the term $\dl\,(\mathbf S'_{o,i})^T\mathbf n_{ij}$ is retained when the expansion of $\mathbf S$ multiplies the noisy measurement:
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle J(\lo+\dl)=\sum_{j=1}^{N_I}\Bigg\{\sum_{i=1}^{N_c}\Big(\mathbf S_{o,i}^T(\mathbf b_{ij}+\mathbf n_{ij})+\dl\,(\mathbf S'_{o,i})^T(\mathbf b_{ij}+\mathbf n_{ij})\Big)^T\big(\mathbf W_o^{-1}-\dl\,\mathbf D_o\big)\sum_{i=1}^{N_c}\Big(\mathbf S_{o,i}^T(\mathbf b_{ij}+\mathbf n_{ij})+\dl\,(\mathbf S'_{o,i})^T(\mathbf b_{ij}+\mathbf n_{ij})\Big)\Bigg\},$}
+\end{center}
+where $\mathbf S_{o,i}$, $\mathbf S'_{o,i}$, $\mathbf W_o^{-1}$, $\mathbf W_o'$ and $\mathbf D_o$ are defined as in Section {\cjk 一}. In addition to $\mathbf s_{oj}$, $\mathbf s_{nj}$ and $\mathbf s'_{oj}$, define the noise vector signal
+\[
+\mathbf s'_{nj}=\sum_{i=1}^{N_c}(\mathbf S'_{o,i})^T\mathbf n_{ij}.
+\]
+
+\textbf{Variance of $\dl$:} To first order in the measurement noise, the random fluctuation around the mean is dominated by the linear term:
+\[
+\dl-E\big[\dl\big]\approx
+\frac{\sum_{j=1}^{N_I}\Big[\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf s_{nj}-(\mathbf s'_{nj})^T\mathbf W_o^{-1}\mathbf s_{oj}\Big]}
+{\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}\Big]}
+\]
+
+Since $\mathbf s_{nj}$ and $\mathbf s'_{nj}$ are both formed from the same $\mathbf n_{ij}$, the numerator is rewritten in terms of $\mathbf n_{ij}$ before squaring and taking the expectation, which leads to
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle Var\big(\dl\big)\approx
+\frac{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o\mathbf W_o\mathbf D_o\mathbf s_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf V_o\mathbf W_o^{-1}\mathbf s_{oj}+\mathbf s_{oj}^T\mathbf W_o^{-1}\mathbf U_o\mathbf W_o^{-1}\mathbf s_{oj}\Big)}
+{\Big(\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}\Big]\Big)^2}\,\sigma_n^2$}
+\end{center}
+where
+\[
+\mathbf V_o=\sum_{i=1}^{N_c}\mathbf S_{o,i}^T\mathbf S'_{o,i};\qquad
+\mathbf U_o=\sum_{i=1}^{N_c}(\mathbf S'_{o,i})^T\mathbf S'_{o,i}.
+\]
+
+Taking the square root gives the standard deviation:
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \sigma_{\dl}=\sqrt{Var\big(\dl\big)}\approx\underbrace{\frac{\sqrt{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o\mathbf W_o\mathbf D_o\mathbf s_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf V_o\mathbf W_o^{-1}\mathbf s_{oj}+\mathbf s_{oj}^T\mathbf W_o^{-1}\mathbf U_o\mathbf W_o^{-1}\mathbf s_{oj}\Big)}}{\left|\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}\Big]\right|}}_{\eta_{\hat\ell}}\,\sigma_n$}
+\end{center}
+
+
+\newpage
+\section*{{\cjk 三.} Second-Order Expansion, without Simplification}
+
+Both $\mathbf S$ and $\mathbf W^{-1}$ are now expanded to second order in $\dl$ around $\lo$:
+\[
+\mathbf S\big(\mathbf p_i/(\lo+\dl)\big)\approx\mathbf S_{o,i}+\dl\,\mathbf S'_{o,i}+\tfrac12\dl^2\,\mathbf S''_{o,i};\qquad
+\mathbf W^{-1}(\lo+\dl)\approx\mathbf W_o^{-1}-\dl\,\mathbf D_o+\tfrac12\dl^2\,\mathbf Z_o,
+\]
+where
+\[
+\mathbf S''_{o,i}=\frac{\partial^2\mathbf S(\pl)}{\partial\lh^2}\bigg|_{\lh=\lo};\qquad
+\mathbf Z_o=\frac{\partial^2\big(\mathbf W(\lh)\big)^{-1}}{\partial\lh^2}\bigg|_{\lh=\lo}=2\mathbf W_o^{-1}\mathbf W_o'\mathbf W_o^{-1}\mathbf W_o'\mathbf W_o^{-1}-\mathbf W_o^{-1}\mathbf W_o''\mathbf W_o^{-1};
+\]
+\[
+\mathbf W_o''=\frac{\partial^2\big(\mathbf W(\lh)\big)}{\partial\lh^2}\bigg|_{\lh=\lo}=\sum_{i=1}^{N_c}\Big[(\mathbf S''_{o,i})^T\mathbf S_{o,i}+2(\mathbf S'_{o,i})^T\mathbf S'_{o,i}+\mathbf S_{o,i}^T\mathbf S''_{o,i}\Big].
+\]
+The cost function, approximated around $\lo$, becomes
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle
+\begin{aligned}
+J(\lo+\dl)=\sum_{j=1}^{N_I}\Bigg\{&\sum_{i=1}^{N_c}\Big(\mathbf S_{o,i}^T(\mathbf b_{ij}+\mathbf n_{ij})+\dl\,(\mathbf S'_{o,i})^T(\mathbf b_{ij}+\mathbf n_{ij})+\tfrac12\dl^2(\mathbf S''_{o,i})^T(\mathbf b_{ij}+\mathbf n_{ij})\Big)^T\big(\mathbf W_o^{-1}-\dl\,\mathbf D_o+\tfrac12\dl^2\,\mathbf Z_o\big)\\
+&\times\sum_{i=1}^{N_c}\Big(\mathbf S_{o,i}^T(\mathbf b_{ij}+\mathbf n_{ij})+\dl\,(\mathbf S'_{o,i})^T(\mathbf b_{ij}+\mathbf n_{ij})+\tfrac12\dl^2(\mathbf S''_{o,i})^T(\mathbf b_{ij}+\mathbf n_{ij})\Big)\Bigg\}.
+\end{aligned}
+$}
+\end{center}
+In addition to $\mathbf s_{oj}$, $\mathbf s_{nj}$, $\mathbf s'_{oj}$ and $\mathbf s'_{nj}$, define the deterministic vector signal
+\[
+\mathbf s''_{oj}=\sum_{i=1}^{N_c}(\mathbf S''_{o,i})^T\mathbf b_{ij}.
+\]
+The noise part $\sum_{i}(\mathbf S''_{o,i})^T\mathbf n_{ij}$ of the second-order term enters only at second order in the noise and does not appear in the linear term.
+
+\textbf{Variance of $\dl$:} To first order in the measurement noise, the random fluctuation around the mean is dominated by the linear term:
+\[
+\dl-E\big[\dl\big]\approx
+\frac{\sum_{j=1}^{N_I}\Big[\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf s_{nj}-(\mathbf s'_{nj})^T\mathbf W_o^{-1}\mathbf s_{oj}\Big]}
+{\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s''_{oj})^T\mathbf W_o^{-1}\mathbf s_{oj}+\tfrac12\mathbf s_{oj}^T\mathbf Z_o\mathbf s_{oj}\Big]}
+\]
+
+The numerator is the same as in Section {\cjk 二}; the denominator gains the two terms from $\mathbf S''_{o,i}$ and $\mathbf Z_o$. Squaring and taking the expectation as in Section {\cjk 二} leads to
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle Var\big(\dl\big)\approx
+\frac{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o\mathbf W_o\mathbf D_o\mathbf s_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf V_o\mathbf W_o^{-1}\mathbf s_{oj}+\mathbf s_{oj}^T\mathbf W_o^{-1}\mathbf U_o\mathbf W_o^{-1}\mathbf s_{oj}\Big)}
+{\Big(\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s''_{oj})^T\mathbf W_o^{-1}\mathbf s_{oj}+\tfrac12\mathbf s_{oj}^T\mathbf Z_o\mathbf s_{oj}\Big]\Big)^2}\,\sigma_n^2$}
+\end{center}
+with $\mathbf V_o$ and $\mathbf U_o$ as defined in Section {\cjk 二}.
+
+Taking the square root gives the standard deviation:
+\begin{center}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \sigma_{\dl}=\sqrt{Var\big(\dl\big)}\approx\underbrace{\frac{\sqrt{\sum_{j=1}^{N_I}\Big(\mathbf s_{oj}^T\mathbf D_o\mathbf W_o\mathbf D_o\mathbf s_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2\Big(\mathbf s_{oj}^T\mathbf D_o-(\mathbf s'_{oj})^T\mathbf W_o^{-1}\Big)\mathbf V_o\mathbf W_o^{-1}\mathbf s_{oj}+\mathbf s_{oj}^T\mathbf W_o^{-1}\mathbf U_o\mathbf W_o^{-1}\mathbf s_{oj}\Big)}}{\left|\sum_{j=1}^{N_I}\Big[(\mathbf s'_{oj})^T\mathbf W_o^{-1}\mathbf s'_{oj}-2(\mathbf s'_{oj})^T\mathbf D_o\mathbf s_{oj}+(\mathbf s''_{oj})^T\mathbf W_o^{-1}\mathbf s_{oj}+\tfrac12\mathbf s_{oj}^T\mathbf Z_o\mathbf s_{oj}\Big]\right|}}_{\eta_{\hat\ell}}\,\sigma_n$}
+\end{center}
+
+
+\end{document}

@@ -1,0 +1,109 @@
+% L_k matrices of the force model: structure and entries
+% Compile: xelatex L_matrix.tex  -> ../pdf/L_matrix.pdf
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.5]{DFKai-SB}   % 標楷體
+\setlength{\parindent}{0pt}
+
+% Typography: vectors and matrices upright bold (\mathbf), scalars italic, not bold.
+\newcommand{\pb}{\bar{\mathbf{p}}}
+\newcommand{\dv}{\mathbf{d}}
+\newcommand{\sv}{\mathbf{s}}
+\newcommand{\Sm}{\mathbf{S}}
+\newcommand{\Lm}{\mathbf{L}}
+\newcommand{\ev}{\mathbf{e}}
+\newcommand{\T}{^{T}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 力模型矩陣 $\Lm_x,\ \Lm_y,\ \Lm_z$}
+\end{center}
+\vspace{6pt}
+
+% ---------------------------------------------------------------------------------------
+\section*{1.\ \ 定義}
+
+\[
+\dv_a = \pb - \pb_{c_a} = \begin{bmatrix} d_{a,x} & d_{a,y} & d_{a,z} \end{bmatrix}\T,
+\qquad r_a = \|\dv_a\|,
+\qquad a = 1,\dots,6
+\]
+\[
+\sv_a = \frac{\dv_a}{r_a^{3}},
+\qquad
+\Sm = \begin{bmatrix} \sv_1 & \cdots & \sv_6 \end{bmatrix}\ (3\times 6),
+\qquad
+\Lm_k = \frac{\partial(\Sm\T\Sm)}{\partial \bar{p}_k},\quad k = x,y,z
+\]
+$\ev_k$：第 $k$ 個座標軸的單位向量；$\pb = \mathbf{p}/\hat{\ell}$；$\pb_{c_a}$ 為第 $a$ 個磁荷位置，由 $\hat{\mathbf{e}}$ 決定。
+
+% ---------------------------------------------------------------------------------------
+\section*{2.\ \ 微分}
+
+\[
+\frac{\partial \sv_a}{\partial \bar{p}_k}
+= \frac{\ev_k}{r_a^{3}} - \frac{3\,d_{a,k}\,\dv_a}{r_a^{5}},
+\qquad
+\Lm_k = \Big(\frac{\partial \Sm}{\partial \bar{p}_k}\Big)\T \Sm + \Sm\T \frac{\partial \Sm}{\partial \bar{p}_k}
+\]
+
+% ---------------------------------------------------------------------------------------
+\section*{3.\ \ 矩陣架構}
+
+三個分量的架構相同，皆為 $6\times 6$ 對稱矩陣（$L_{k,ba} = L_{k,ab}$）：
+\[
+\Lm_k =
+\begin{bmatrix}
+L_{k,11} & L_{k,12} & L_{k,13} & L_{k,14} & L_{k,15} & L_{k,16}\\
+L_{k,12} & L_{k,22} & L_{k,23} & L_{k,24} & L_{k,25} & L_{k,26}\\
+L_{k,13} & L_{k,23} & L_{k,33} & L_{k,34} & L_{k,35} & L_{k,36}\\
+L_{k,14} & L_{k,24} & L_{k,34} & L_{k,44} & L_{k,45} & L_{k,46}\\
+L_{k,15} & L_{k,25} & L_{k,35} & L_{k,45} & L_{k,55} & L_{k,56}\\
+L_{k,16} & L_{k,26} & L_{k,36} & L_{k,46} & L_{k,56} & L_{k,66}
+\end{bmatrix},
+\qquad k = x,y,z
+\]
+
+% ---------------------------------------------------------------------------------------
+\section*{4.\ \ 元素形式}
+
+\textbf{一般式}（$\Sm\T\Sm$ 的第 $(a,b)$ 元素為 $\sv_a\T\sv_b$，對 $\bar{p}_k$ 微分）：
+\[
+L_{k,ab}
+= \frac{d_{a,k} + d_{b,k}}{r_a^{3}\, r_b^{3}}
+- 3\,(\dv_a\T\dv_b)\left( \frac{d_{a,k}}{r_a^{5}\, r_b^{3}} + \frac{d_{b,k}}{r_a^{3}\, r_b^{5}} \right)
+\]
+
+\textbf{對角元素}（$a = b$，$\dv_a\T\dv_a = r_a^{2}$）：
+\[
+L_{k,aa} = -\frac{4\,d_{a,k}}{r_a^{6}}
+\]
+
+\textbf{三個分量}：
+\begin{align*}
+L_{x,ab} &= \frac{d_{a,x} + d_{b,x}}{r_a^{3}\, r_b^{3}}
+- 3\,(\dv_a\T\dv_b)\left( \frac{d_{a,x}}{r_a^{5}\, r_b^{3}} + \frac{d_{b,x}}{r_a^{3}\, r_b^{5}} \right),
+& L_{x,aa} &= -\frac{4\,d_{a,x}}{r_a^{6}}\\[4pt]
+L_{y,ab} &= \frac{d_{a,y} + d_{b,y}}{r_a^{3}\, r_b^{3}}
+- 3\,(\dv_a\T\dv_b)\left( \frac{d_{a,y}}{r_a^{5}\, r_b^{3}} + \frac{d_{b,y}}{r_a^{3}\, r_b^{5}} \right),
+& L_{y,aa} &= -\frac{4\,d_{a,y}}{r_a^{6}}\\[4pt]
+L_{z,ab} &= \frac{d_{a,z} + d_{b,z}}{r_a^{3}\, r_b^{3}}
+- 3\,(\dv_a\T\dv_b)\left( \frac{d_{a,z}}{r_a^{5}\, r_b^{3}} + \frac{d_{b,z}}{r_a^{3}\, r_b^{5}} \right),
+& L_{z,aa} &= -\frac{4\,d_{a,z}}{r_a^{6}}
+\end{align*}
+
+% ---------------------------------------------------------------------------------------
+\section*{5.\ \ 重點}
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item 每個 $\Lm_k$ 有 6（對角）$+$ 15（非對角）$= 21$ 個獨立元素，三個分量共 63 個位置函數。
+\item 元素只由 $\pb$ 與磁荷位置決定，不含任何增益；十八參數透過 $\hat{\mathbf{e}}$ 移動 $\pb_{c_a}$，單參數 $\hat{\mathbf{e}} = \mathbf{0}$。
+\item 力模型：$f_k = {}^{F}\hat{g}_{\Phi}\, \boldsymbol{\Phi}\T \Lm_k\, \boldsymbol{\Phi}$。
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{enumitem}
+\setmainfont{Noto Serif CJK TC}
+\setsansfont{Noto Sans CJK TC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\linespread{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.6em}
+\newcommand{\Phiv}{\bm{\Phi}}
+\newcommand{\Phih}{\hat{\bm{\Phi}}}
+\newcommand{\rh}{\hat{\mathbf r}}
+\newcommand{\pb}{\bar{\mathbf p}}
+
+\title{\sffamily 磁通模型、力模型與單位力問題}
+\date{}
+\author{}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-3.5em}
+
+\section*{\sffamily 1.\ 磁通模型}
+
+\textbf{1.1\ \ 單一磁極（磁荷模型）}\\[2pt]
+線圈匝數 $N$、電流 $I$ 產生的磁動勢等於磁通乘磁阻：
+\[
+NI=\Phi R_a
+\]
+磁極尖端視為點磁荷 $q=\Phi/\mu_0$，在相對位置 $\mathbf r$ 產生的磁場
+\[
+\mathbf b=k_m\frac{q}{\|\mathbf r\|^3}\,\mathbf r,\qquad k_m=\frac{\mu_0}{4\pi}
+\qquad\Longrightarrow\qquad
+\mathbf b=\frac{\Phi}{4\pi}\,\frac{\mathbf r}{\|\mathbf r\|^3}
+\]
+
+\textbf{1.2\ \ 六個磁極}\\[2pt]
+第 $j$ 個磁極的等效磁荷位於 $\mathbf p_{c_j}$，$q_j=\Phi_j/\mu_0$，$j=1,\dots,6$。位置 $\mathbf p$ 的總磁場為疊加：
+\[
+\mathbf b(\mathbf p)=\sum_{j=1}^{6}k_m\frac{q_j\,(\mathbf p-\mathbf p_{c_j})}{\|\mathbf p-\mathbf p_{c_j}\|^3}
+=\frac{1}{4\pi}
+\begin{bmatrix}
+\dfrac{\mathbf p-\mathbf p_{c_1}}{\|\mathbf p-\mathbf p_{c_1}\|^3} & \cdots & \dfrac{\mathbf p-\mathbf p_{c_6}}{\|\mathbf p-\mathbf p_{c_6}\|^3}
+\end{bmatrix}
+\begin{bmatrix}\Phi_1\\ \vdots\\ \Phi_6\end{bmatrix}
+\]
+
+\textbf{1.3\ \ 以 $\hat\ell$ 正規化}\\[2pt]
+令 $\pb=\mathbf p/\hat\ell$、$\pb_{c_j}=\mathbf p_{c_j}/\hat\ell$，每一欄提出 $1/\hat\ell^2$：
+\[
+\mathbf b(\mathbf p)
+=\underbrace{\frac{1}{4\pi\hat\ell^2}}_{{}^{B}\hat g_{\Phi}}\;
+\underbrace{\begin{bmatrix}
+\dfrac{\pb-\pb_{c_1}}{\|\pb-\pb_{c_1}\|^3} & \cdots & \dfrac{\pb-\pb_{c_6}}{\|\pb-\pb_{c_6}\|^3}
+\end{bmatrix}}_{\mathbf S(\mathbf p/\hat\ell,\,\hat{\mathbf e})\ (3\times6)}\;
+\Phiv
+={}^{B}\hat g_{\Phi}\,\mathbf S(\mathbf p/\hat\ell,\hat{\mathbf e})\,\Phiv
+\]
+$\mathbf S$ 只由幾何決定（無因次），磁荷位置以 $\hat{\mathbf e}$ 描述其偏移；${}^{B}\hat g_{\Phi}$ 為磁通增益。
+
+\textbf{1.4\ \ 換成電流}\\[2pt]
+六個磁極的磁通由六顆線圈的電流經耦合矩陣 $\mathbf K_I$ 決定，$N\,\mathbf K_I\mathbf I=R_a\Phiv$，即
+\[
+\Phiv=\frac{N}{R_a}\,\mathbf K_I\,\mathbf I,\qquad
+\mathbf b(\mathbf p)={}^{B}\hat g_{I}\,\mathbf S(\mathbf p/\hat\ell,\hat{\mathbf e})\,\bar{\mathbf K}_I\,\mathbf I,\qquad
+{}^{B}\hat g_{I}=\frac{N_c\,\kappa_{11}}{4\pi R_a\hat\ell^2}\cdot\frac65
+\]
+其中 $\bar{\mathbf K}_I$ 為正規化的耦合矩陣，$\mathbf K_I=\tfrac65\kappa_{11}\bar{\mathbf K}_I$。
+
+% ---------------------------------------------------------------------------------------
+\section*{\sffamily 2.\ 力模型}
+
+磁珠的感應磁矩與磁場成正比，$\mathbf m={}^{M}\hat g_B\,\mathbf b$，力為
+\[
+\mathbf f(\mathbf p)=\tfrac12\nabla(\mathbf m\cdot\mathbf b)=\tfrac12\,{}^{M}\hat g_B\,\nabla(\mathbf b\cdot\mathbf b)
+\]
+代入 $\mathbf b={}^{B}\hat g_{\Phi}\,\mathbf S\,\Phiv$（$\Phiv$ 與位置無關）：
+\[
+\mathbf f(\mathbf p)=\tfrac12\,{}^{M}\hat g_B\,\big({}^{B}\hat g_{\Phi}\big)^2\,\nabla\big[(\mathbf S\Phiv)^T(\mathbf S\Phiv)\big]
+=\tfrac12\,{}^{M}\hat g_B\,\big({}^{B}\hat g_{\Phi}\big)^2\,\Phiv^T\,\nabla\big(\mathbf S^T\mathbf S\big)\,\Phiv
+\]
+$\mathbf S$ 以 $\pb=\mathbf p/\hat\ell$ 為變數，對 $\mathbf p$ 微分多一個 $1/\hat\ell$。定義
+\[
+\mathbf L_k(\mathbf p/\hat\ell,\hat{\mathbf e})=\frac{\partial\big(\mathbf S^T\mathbf S\big)}{\partial\bar p_k},\qquad
+{}^{F}\hat g_{\Phi}=\frac{{}^{M}\hat g_B}{2\hat\ell}\big({}^{B}\hat g_{\Phi}\big)^2,\qquad k=x,y,z
+\]
+得到力模型
+\[
+\mathbf f(\mathbf p,\Phiv)={}^{F}\hat g_{\Phi}
+\begin{bmatrix}
+\Phiv^T\mathbf L_x(\mathbf p/\hat\ell,\hat{\mathbf e})\,\Phiv\\
+\Phiv^T\mathbf L_y(\mathbf p/\hat\ell,\hat{\mathbf e})\,\Phiv\\
+\Phiv^T\mathbf L_z(\mathbf p/\hat\ell,\hat{\mathbf e})\,\Phiv
+\end{bmatrix}
+\]
+力是磁通（電流）的二次式。
+
+% ---------------------------------------------------------------------------------------
+\section*{\sffamily 3.\ 單位力分解}
+
+期望力拆成大小與方向：
+\[
+\mathbf f_d=\|\mathbf f_d\|\,\rh(\varphi,\theta),\qquad
+\rh(\varphi,\theta)=[\cos\varphi\cos\theta,\ \cos\varphi\sin\theta,\ \sin\varphi]^T
+\]
+令 $\Phiv=s\,\Phih$（$s$ 為純量）。力是二次式，代入後：
+\[
+f_k={}^{F}\hat g_{\Phi}\,s^2\,\underbrace{\Phih^T\mathbf L_k\Phih}_{\hat f_k}=\|\mathbf f_d\|\,\hat r_k
+\]
+大小與方向分別對應：
+\[
+\hat f_k(\mathbf p,\Phih)=\Phih^T\mathbf L_k(\mathbf p/\hat\ell,\hat{\mathbf e})\,\Phih=\hat r_k,\qquad
+s^2\,{}^{F}\hat g_{\Phi}=\|\mathbf f_d\|\ \Rightarrow\ s=\sqrt{\frac{\|\mathbf f_d\|}{{}^{F}\hat g_{\Phi}}}
+\]
+\[
+\Phiv=\sqrt{\frac{\|\mathbf f_d\|}{{}^{F}\hat g_{\Phi}}}\;\Phih
+\]
+$\Phih$ 稱為單位磁通：它產生大小為 1 的「單位力」$\hat{\mathbf f}=\rh$。增益 ${}^{F}\hat g_{\Phi}$ 放在縮放倍數中，單位問題只剩幾何矩陣 $\mathbf L_k$。
+
+% ---------------------------------------------------------------------------------------
+\section*{\sffamily 4.\ 最小範數問題}
+
+\textbf{原問題}：產生期望力且磁通（電流）平方和最小
+\[
+\Phiv_{opt}=\arg\min_{\Phiv}\|\Phiv\|^2\qquad\text{s.t.}\qquad \mathbf f(\mathbf p,\Phiv)=\mathbf f_d
+\]
+\textbf{換成單位問題}：代入 $\Phiv=\sqrt{\|\mathbf f_d\|/{}^{F}\hat g_{\Phi}}\,\Phih$，
+\[
+\|\Phiv\|^2=\frac{\|\mathbf f_d\|}{{}^{F}\hat g_{\Phi}}\,\|\Phih\|^2
+\]
+前面的係數為給定的正常數，最小化 $\|\Phiv\|^2$ 等於最小化 $\|\Phih\|^2$；限制式由第 3 節成為 $\hat{\mathbf f}=\rh$：
+\[
+\Phih_{opt}=\arg\min_{\Phih}\|\Phih\|^2\qquad\text{s.t.}\qquad \hat{\mathbf f}(\mathbf p,\Phih)=\rh(\varphi,\theta),
+\qquad
+\Phiv_{opt}=\sqrt{\frac{\|\mathbf f_d\|}{{}^{F}\hat g_{\Phi}}}\;\Phih_{opt}
+\]
+\textbf{Lagrange multipliers}，$\bm\lambda=[\lambda_x,\lambda_y,\lambda_z]^T$：
+\[
+\mathcal L(\Phih,\bm\lambda)=\|\Phih\|^2-\sum_{k=x,y,z}\lambda_k\Big(\Phih^T\mathbf L_k(\mathbf p/\hat\ell,\hat{\mathbf e})\,\Phih-\hat r_k\Big)
+\]
+最佳條件 $\nabla_{\Phih}\mathcal L=\mathbf 0$、$\nabla_{\bm\lambda}\mathcal L=\mathbf 0$：
+\[
+\Big(\mathbf I_6-\sum_{k}\lambda_k\mathbf L_k\Big)\Phih=\mathbf 0,\qquad
+\Phih^T\mathbf L_k\Phih=\hat r_k\quad(k=x,y,z)
+\]
+共 6 個磁通 + 3 個乘數，9 個未知數、9 條方程式。
+
+% ---------------------------------------------------------------------------------------
+\section*{\sffamily 5.\ 即時反模型}
+
+第 4 節對每個位置、每個方向都要解一次非凸最佳化，無法即時計算。反模型以事先擬合好的函數近似
+\[
+(\mathbf p,\varphi,\theta)\ \longmapsto\ \Phih_{opt}(\mathbf p,\varphi,\theta)
+\]
+方向網格：$\theta_j$（方位角）、$\varphi_n$（仰角），間距 $\Delta=5^\circ$，$j=1,\dots,N_j$、$n=1,\dots,N_n$；擬合位置 $\mathbf p_i$，$i=1,\dots,N_p$。\\[2pt]
+本節的正規化位置取立方體半邊長：$\bar{\mathbf p}=\mathbf p/(45\ \mu\mathrm m)$，LS 與 NN 相同；力模型 $\mathbf L_k(\mathbf p/\hat\ell,\hat{\mathbf e})$ 仍以 $\hat\ell$ 正規化。
+
+% ---------------------------------------------------------------------------------------
+\subsection*{\sffamily 5.1\ \ 多項式擬合（LS）}
+
+\textbf{(1)\ 模型}：固定格點方向 $(\varphi_n,\theta_j)$，第 $m$ 個磁通為位置的二次式
+\[
+\hat\Phi_{LS,m}(\mathbf p,\varphi_n,\theta_j)=\mathcal P(\bar{\mathbf p})^T\,\mathbf D_m(\varphi_n,\theta_j)\,\mathcal P(\bar{\mathbf p}),\qquad
+\mathcal P(\bar{\mathbf p})=[\bar x,\ \bar y,\ \bar z,\ 1]^T,\qquad m=1,\dots,6
+\]
+$\mathbf D_m(\varphi_n,\theta_j)$ 為 $4\times4$ 對稱矩陣（10 個未知係數），只與方向有關。六個分量組成向量：
+\[
+\Phih_{LS}(\mathbf p,\varphi_n,\theta_j)=
+\begin{bmatrix}
+\mathcal P(\bar{\mathbf p})^T\mathbf D_1(\varphi_n,\theta_j)\,\mathcal P(\bar{\mathbf p})\\ \vdots\\
+\mathcal P(\bar{\mathbf p})^T\mathbf D_6(\varphi_n,\theta_j)\,\mathcal P(\bar{\mathbf p})
+\end{bmatrix}
+\]
+
+\textbf{(2)\ 物理損失}：讓模型的磁通產生的單位力等於期望方向，並使磁通最小
+\[
+Loss\big(\{\mathbf D_m(\varphi_n,\theta_j)\}\big)=\sum_{j=1}^{N_j}\sum_{n=1}^{N_n}\sum_{i=1}^{N_p}
+\Big[\big\|\hat{\mathbf f}\big(\mathbf p_i,\Phih_{LS}(\mathbf p_i,\varphi_n,\theta_j)\big)-\rh(\varphi_n,\theta_j)\big\|^2
++\lambda\,\big\|\Phih_{LS}(\mathbf p_i,\varphi_n,\theta_j)\big\|^2\Big]
+\]
+\[
+\{\mathbf D_m(\varphi_n,\theta_j)\}=\arg\min_{\{\mathbf D_m(\varphi_n,\theta_j)\}}Loss,\qquad m=1,\dots,6,\ j=1,\dots,N_j,\ n=1,\dots,N_n
+\]
+\begin{itemize}
+  \item $\hat{\mathbf f}$ 為第 3 節的單位力 $\hat f_k=\Phih^T\mathbf L_k\Phih$；$\lambda$ 為事先給定的常數（0.01），不是最佳化變數。
+  \item 每一項只含自己方向的 $\mathbf D$，各方向互不影響：總和最小等於每個方向各自最小，實際上是每個方向各解一次。
+\end{itemize}
+
+\textbf{(3)\ 格點方向上的模型}：擬合完成後，位置 $\mathbf p$ 可為立方體內任意值，但方向只能是格點方向 $(\varphi_n,\theta_j)$，即 (1) 的 $\Phih_{LS}(\mathbf p,\varphi_n,\theta_j)$。
+
+\textbf{(4)\ 任意方向：雙線性內插}\\[2pt]
+給定任意方向 $(\varphi,\theta)$：
+
+\emph{步驟 a\ \ 找周圍的四個格點方向}（向下取整，再加一格）
+\[
+\theta_j=\Delta\Big\lfloor\frac{\theta}{\Delta}\Big\rfloor,\quad
+\varphi_n=\Delta\Big\lfloor\frac{\varphi}{\Delta}\Big\rfloor,\qquad
+\theta_{j+1}=\theta_j+\Delta,\quad \varphi_{n+1}=\varphi_n+\Delta
+\]
+\[
+\alpha=\frac{\varphi-\varphi_n}{\Delta},\qquad \beta=\frac{\theta-\theta_j}{\Delta},\qquad \alpha,\beta\in[0,1)
+\]
+四個角落的磁通（同一位置 $\mathbf p$）簡記為
+\[
+\Phih_{j,n}=\Phih_{LS}(\mathbf p,\varphi_n,\theta_j),\quad
+\Phih_{j+1,n}=\Phih_{LS}(\mathbf p,\varphi_n,\theta_{j+1}),
+\]
+\[
+\Phih_{j,n+1}=\Phih_{LS}(\mathbf p,\varphi_{n+1},\theta_j),\quad
+\Phih_{j+1,n+1}=\Phih_{LS}(\mathbf p,\varphi_{n+1},\theta_{j+1})
+\]
+（$\theta_{j+1}=360^\circ$ 時取 $0^\circ$；$\varphi=\pm90^\circ$ 時同一仰角的所有 $\theta$ 為同一方向。四個角落須先對齊正負號：$\Phih$ 與 $-\Phih$ 產生相同的力，內積為負者先乘 $-1$。）
+
+\emph{步驟 b\ \ 沿 $\theta$ 內插}（在 $\varphi_n$、$\varphi_{n+1}$ 兩條線上）
+\[
+\Phih(\varphi_n)=(1-\beta)\,\Phih_{j,n}+\beta\,\Phih_{j+1,n},\qquad
+\Phih(\varphi_{n+1})=(1-\beta)\,\Phih_{j,n+1}+\beta\,\Phih_{j+1,n+1}
+\]
+
+\emph{步驟 c\ \ 沿 $\varphi$ 內插}
+\[
+\begin{aligned}
+\Phih_{LS}(\mathbf p,\varphi,\theta)&=(1-\alpha)\,\Phih(\varphi_n)+\alpha\,\Phih(\varphi_{n+1})\\
+&=w_{j,n}\Phih_{j,n}+w_{j+1,n}\Phih_{j+1,n}+w_{j,n+1}\Phih_{j,n+1}+w_{j+1,n+1}\Phih_{j+1,n+1}
+\end{aligned}
+\]
+\[
+w_{j,n}=(1-\alpha)(1-\beta),\quad w_{j+1,n}=(1-\alpha)\beta,\quad w_{j,n+1}=\alpha(1-\beta),\quad w_{j+1,n+1}=\alpha\beta,\qquad \textstyle\sum w=1
+\]
+
+\emph{步驟 d\ \ 代入二次式並合併}（以第 $m$ 個分量為例，$\mathcal P=\mathcal P(\bar{\mathbf p})$）
+\[
+\begin{aligned}
+\hat\Phi_{LS,m}(\mathbf p,\varphi,\theta)
+&=w_{j,n}\,\mathcal P^T\mathbf D_m(\varphi_n,\theta_j)\mathcal P+w_{j+1,n}\,\mathcal P^T\mathbf D_m(\varphi_n,\theta_{j+1})\mathcal P\\
+&\quad+w_{j,n+1}\,\mathcal P^T\mathbf D_m(\varphi_{n+1},\theta_j)\mathcal P+w_{j+1,n+1}\,\mathcal P^T\mathbf D_m(\varphi_{n+1},\theta_{j+1})\mathcal P\\
+&=\mathcal P^T\,\mathbf D_m(\varphi,\theta)\,\mathcal P
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\mathbf D_m(\varphi,\theta)&=w_{j,n}\mathbf D_m(\varphi_n,\theta_j)+w_{j+1,n}\mathbf D_m(\varphi_n,\theta_{j+1})\\
+&\quad+w_{j,n+1}\mathbf D_m(\varphi_{n+1},\theta_j)+w_{j+1,n+1}\mathbf D_m(\varphi_{n+1},\theta_{j+1})
+\end{aligned}
+\]
+權重為純量，可移入括號；四項左右皆為相同的 $\mathcal P^T$、$\mathcal P$，依分配律合併。
+
+\emph{結果：任意位置、任意方向的 LS 反模型}
+\[
+\Phih_{LS}(\mathbf p,\varphi,\theta)=
+\begin{bmatrix}
+\mathcal P(\bar{\mathbf p})^T\mathbf D_1(\varphi,\theta)\,\mathcal P(\bar{\mathbf p})\\ \vdots\\
+\mathcal P(\bar{\mathbf p})^T\mathbf D_6(\varphi,\theta)\,\mathcal P(\bar{\mathbf p})
+\end{bmatrix},\qquad
+\mathbf D_m(\varphi,\theta)=\text{四個鄰近格點的 }\mathbf D_m\text{ 依 }w\text{ 加權}
+\]
+形式與格點公式相同；對位置為二次式，對方向為分段雙線性（連續，但在格線上斜率不連續）。
+
+% ---------------------------------------------------------------------------------------
+\subsection*{\sffamily 5.2\ \ 神經網路（NN）}
+
+\textbf{(1)\ 模型}：一個網路涵蓋所有位置與方向，權重 $\mathbf W$
+\[
+\Phih_{NN}(\mathbf p,\varphi,\theta;\mathbf W)=\mathrm{NN}(\mathbf x;\mathbf W),\qquad
+\mathbf x=\begin{bmatrix}\rh(\varphi,\theta)\\ \bar{\mathbf p}\end{bmatrix}\ (6\times1)
+\]
+
+\textbf{(2)\ 物理損失}：與 5.1 相同的目標，但所有方向共用同一組 $\mathbf W$
+\[
+\begin{aligned}
+Loss(\mathbf W)=\frac{1}{N_jN_nN_p}\sum_{j=1}^{N_j}\sum_{n=1}^{N_n}\sum_{i=1}^{N_p}
+\Big[&\big\|\hat{\mathbf f}\big(\mathbf p_i,\Phih_{NN}(\mathbf p_i,\varphi_n,\theta_j;\mathbf W)\big)-\rh(\varphi_n,\theta_j)\big\|^2\\
+&+\lambda\,\big\|\Phih_{NN}(\mathbf p_i,\varphi_n,\theta_j;\mathbf W)\big\|^2\Big]
+\end{aligned}
+\]
+\[
+\mathbf W^*=\arg\min_{\mathbf W}Loss(\mathbf W)
+\]
+
+\textbf{(3)\ 結果}：$\Phih_{NN}(\mathbf p,\varphi,\theta;\mathbf W^*)$ 直接接受任意位置與任意方向，不需查表與內插；對位置與方向皆為平滑函數。
+
+% ---------------------------------------------------------------------------------------
+\subsection*{\sffamily 5.3\ \ 即時計算}
+
+每個控制週期，由期望力 $\mathbf f_d$ 與磁珠位置 $\mathbf p$：
+\[
+\rh(\varphi,\theta)=\frac{\mathbf f_d}{\|\mathbf f_d\|},\qquad
+\Phiv=\sqrt{\frac{\|\mathbf f_d\|}{{}^{F}\hat g_{\Phi}}}\;\Phih_{LS\ \text{or}\ NN}(\mathbf p,\varphi,\theta)
+\]
+
+\end{document}

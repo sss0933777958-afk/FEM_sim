@@ -61,7 +61,7 @@ rec = struct('base','current', 'model',MODEL, 'GEOM',GEOM, 'USE_BIAS',USE_BIAS, 
              'conv_tol',cfg.calib.conv_tol, 'conv_win',cfg.calib.conv_win, ...
              'WP',cfg.WP, 's_source',cfg.s_source, 'fld',L.fld);
 tag    = 'single';  if USE_BIAS, tag = 'eighteen'; end
-matdir = fullfile(CAL, 'data', MODEL, '.mat');
+matdir = fullfile(CAL, 'data', MODEL, '.mat');             % cases are told apart by GEOM in the file name
 if ~exist(matdir, 'dir'), mkdir(matdir); end
 matfile = fullfile(matdir, sprintf('calib_current_%s_N%d_R%03d_%s.mat', GEOM, rec.npts, round(R*1e6), tag));
 save(matfile, '-struct', 'rec');

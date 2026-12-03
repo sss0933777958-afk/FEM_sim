@@ -4,7 +4,7 @@
 main/main.m + function/   校正 → 存 data/<model>/.mat
 utils/scripts/<model>/    讀 .mat → 運算 → 存 utils/data/<model>/
 plot/                     讀 .mat → 畫圖 → 存 figures/<model>/<極型>/（草稿存 figures/<model>/_draft/）
-                          Force/Maxwell 定案圖的腳本只讀 data/<model>/<圖名>.mat
+                          定案圖的腳本只讀 utils/data/<model>/<圖名>.mat
 ```
 
 `plot/` 底下的腳本（及任何 `plot_*.m`）只准：載入既有 `.mat`、取值、畫圖並輸出圖檔。

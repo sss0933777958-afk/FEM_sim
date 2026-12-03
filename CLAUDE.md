@@ -33,7 +33,7 @@
 | `Single_pole` | `Single_pole` |
 | `Kuo_quadrupole` | （尚無） |
 
-MATLAB 校正包結構：`config/`（模型設定）、`function/` + `main/`（校正求解）、`data/`（校正結果 `.mat`，只留最終定案版；Force/Maxwell 改放定案圖的資料 `<圖名>.mat`）、`results/`（PDF）、`utils/scripts/<model>/`（額外計算的腳本）、`utils/data/<model>/`（額外計算的結果，不進 git；兩個校正包的 `figures/`、`plot/` 也不進 git）、`plot/`（只畫圖）、`figures/<model>/<極型>/`（依極型分 `hexapole`、`single_pole`、`pair_pole`，不分 current / voltage；草稿圖放 `figures/<model>/_draft/`，不進 git，定案流程見 `figure-style.md`）。與校正無關的分析一律走 `utils/scripts/<model>` → `utils/data/<model>` → `plot`，不另開暫存資料夾。
+MATLAB 校正包結構：`config/`（模型設定）、`function/` + `main/`（校正求解）、`data/`（校正結果 `.mat`，只留最終定案版）、`results/`（PDF）、`utils/scripts/<model>/`（額外計算的腳本）、`utils/data/<model>/`（額外計算的結果；`utils/`、`figures/`、`plot/` 整包不進 git）、`plot/`（只畫圖）、`figures/<model>/<極型>/`（依極型分 `hexapole`、`single_pole`、`pair_pole`，不分 current / voltage；草稿圖放 `figures/<model>/_draft/`，不進 git，定案流程見 `figure-style.md`）。與校正無關的分析一律走 `utils/scripts/<model>` → `utils/data/<model>` → `plot`，不另開暫存資料夾。
 
 **新類別與案例（Flux、Force 都照做）**：以後新的類別（模型）與其案例一律照此流程（新增資料夾本身仍須先問）：場資料 `D:\Maxwell_sim\<類別>\export\<案例>\` → 設定 `Flux/Maxwell/config/<類別>/<案例>/mt_constants.m`（一案例一夾，Force 共用）→ 沿用既有 `main/`，頂部 `MODEL = <類別>`、`GEOM = <案例>` 切換，不另開 main → 結果 `data/<類別>/.mat/`（不分案例子夾，靠檔名中的 `<案例>` 區分）→ PDF `results/<類別>/{single,eighteen}/`（檔名帶 `<案例>`）→ 圖 `figures/<類別>/<極型>/`。
 

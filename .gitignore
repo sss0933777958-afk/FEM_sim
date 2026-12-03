@@ -112,9 +112,9 @@ magnetic_sim/ANSYS/main/temp_figures/
 # Draft figures (iteration area, see .claude/rules/figure-style.md)
 **/figures/**/_draft/
 
-# Intermediate computation results of the calibration packages (regenerable, too large for git)
-magnetic_sim/ANSYS/main/matlab/Flux/Maxwell/utils/data/
-magnetic_sim/ANSYS/main/matlab/Force/Maxwell/utils/data/
+# Calibration packages: utils/ (extra-analysis scripts + results, kept local only)
+magnetic_sim/ANSYS/main/matlab/Flux/Maxwell/utils/
+magnetic_sim/ANSYS/main/matlab/Force/Maxwell/utils/
 
 # Flux/Maxwell and Force/Maxwell figures and plot scripts (floating, kept local only)
 magnetic_sim/ANSYS/main/matlab/Flux/Maxwell/figures/
