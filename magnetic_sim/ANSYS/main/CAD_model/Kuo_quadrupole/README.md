@@ -1,6 +1,6 @@
-# CAD_model/kuo_quadrupole/ — Kuo 4-pole MEMS Quadrupole 原始幾何（source of truth）
+# CAD_model/Kuo_quadrupole/ — Kuo 4-pole MEMS Quadrupole 原始幾何（source of truth）
 
-**用途**：Kuo 自己的 4-pole MEMS Quadrupole 的 SolidWorks 原檔與 STEP 中性格式，是此 model 幾何的 **source of truth**；所有 ANSYS / mt_constants 幾何尺寸必須對齊這裡。
+**用途**：Kuo 自己的 4-pole MEMS Quadrupole 的 SolidWorks 原檔與 STEP 中性格式，是此 model 幾何的 **source of truth**；所有 Maxwell / mt_constants 幾何尺寸必須對齊這裡。
 
 **內容**：兩個子夾 `SLDPRT/` 與 `STEP/`。
 - `SLDPRT/` — 元件級 SolidWorks 原檔（`pole.SLDPRT`、`coil.SLDPRT`、`yoke.SLDPRT`、`guid_post.SLDPRT`）、組合件 `quadrupole.SLDASM`，以及縮小變體 `kuo_scale_down*.SLDPRT`（含 `_V2`、`_fabricate`）。

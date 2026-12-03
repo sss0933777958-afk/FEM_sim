@@ -18,7 +18,7 @@
 
 ```
 model_config
-  └► extract_ansys_data ─(import_ansys_data)─► raw 場 [measure, T]
+  └► extract_maxwell_data ─(import_maxwell_fld)─► raw 場 [Maxwell frame, T]
        └► build_actuator_data ─(filter_iron_nodes)─► ad [actuator, mT, all-source]
             └► select_ball(ad, R) ─► fitting ─► ℓ̂, e
                  ├─ current:  solve_current(F) ───────────────────► K̄_I, ĝ_I
@@ -27,7 +27,7 @@ model_config
 ```
 - `build_actuator_data` 回傳的資料包這裡叫 `ad`（**不是** D̄ 矩陣 —— D̄ 是 `solve_voltage` 的產物）。
 - ~~`interp_field_to_points`~~ 已於 2026-08-23 刪除（見下表）；`INTERP_TO≠''` 現在會直接報錯。
-- 括號內 `import_ansys_data` / `filter_iron_nodes` 是內部 helper，不由 main 直接呼叫。
+- 括號內 `import_maxwell_fld` / `filter_iron_nodes` 是內部 helper，不由 main 直接呼叫。
 
 ---
 
@@ -41,8 +41,8 @@ model_config
 ### 讀資料（純讀、不加工）
 | 檔 | 簽章 | 做什麼 |
 |---|---|---|
-| **extract_ansys_data.m** | `raw = extract_ansys_data(cfg, dataset, variant)` | 迴圈 coil1..6 呼叫 `import_ansys_data`，回**measure/WP frame、特斯拉**的 raw 場（`.x/.y/.z`、`.B` N×3×6、`.node_id`）。**不濾鐵、不旋轉、不翻號、不換單位**——那些是 `build_actuator_data` 的事。印 `Matched N`（讀結果核指紋用）。|
-| **import_ansys_data.m** | `data = import_ansys_data(results_dir, dataset, coil_name)` | 讀單一 coil 的 `*_coord_*.dat` + `*_bfield_*.dat`，處理兩個檔案怪癖（coord banner NaN 欄、bfield 連號負值黏在一起），依 node_id merge，回 `node_id,x,y,z[m],bx,by,bz,bsum[T]`。extract 的 helper。|
+| **extract_maxwell_data.m** | `raw = extract_maxwell_data(cfg, dataset, variant, opts)` | 迴圈 coil1..N_I 呼叫 `import_maxwell_fld`，回 Maxwell frame、特斯拉的 raw 場（`.x/.y/.z`、`.B` N×3×N_I、`.node_id`）；`.fld` 位置由 `cfg.fld_dir` 等提供；`opts.coils` 可只讀部分線圈。只讀檔，不濾鐵、不轉座標、不換單位 |
+| **import_maxwell_fld.m** | `data = import_maxwell_fld(fld_path)` | 讀單一 Maxwell「Export on a grid」`.fld`（座標 mm → m、B 特斯拉），自動略過檔頭；回 `node_id`、`x,y,z`、`bx,by,bz`、`bsum` |
 
 ### 幾何 / 座標系
 | 檔 | 簽章 | 做什麼 |

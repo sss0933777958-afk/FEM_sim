@@ -1,7 +1,7 @@
 # reference/charge_model_fitting/Hall_snesor_base_fix_l/ — fix-ℓ 成本函數推導
 
 **用途**：Hall-sensor 校正「**固定 ℓ̂、求每極 d**」(fix-ℓ) 流程的成本函數推導文件。
-對應程式包：`matlab/long2016_hexapole_halfcut/Calibration_using_FEM_modeling/Hall_sensor_base_fix_dir/`
+對應的舊程式包在 APDL 分支，已隨 APDL 線刪除（見 git 歷史）；現行電壓版校正在 `matlab/Flux/Maxwell/`（`USE_BIAS = false`）
 （模型 `b_ij = S_i·V_j·d`，no-gain；先 fit ℓ̂ 再閉式解對角 d）。
 
 **內容**：

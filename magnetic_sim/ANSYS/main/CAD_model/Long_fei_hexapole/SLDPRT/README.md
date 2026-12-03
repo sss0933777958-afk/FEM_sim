@@ -1,4 +1,4 @@
-# CAD_model/long_fei/SLDPRT/ — Long Fei hexapole SolidWorks 原檔
+# CAD_model/Long_fei_hexapole/SLDPRT/ — Long Fei hexapole SolidWorks 原檔
 
 **用途**：Long Fei 六極半切 hexapole 的 SolidWorks 可編輯母檔（上/下磁極 + sensor 位置）。
 
@@ -6,6 +6,6 @@
 
 **資料來源 / 流向**：母檔 → `../STEP/` 匯出 → Maxwell。
 
-**命名 / 慣例**：`.SLDPRT` 元件母檔；topic 名 `long_fei` = 下游 `long2016_hexapole_halfcut`（同物理模型，命名不一致）。
+**命名 / 慣例**：`.SLDPRT` 元件母檔；CAD 名 `Long_fei_hexapole` = `matlab/` 的 `long2016_hexapole_halfcut`（同一物理模型）。
 
 **相關**：`../README.md`、`reference/workflows/cad-export.md`。

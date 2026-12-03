@@ -1,4 +1,4 @@
-# CAD_model/long_fei/STEP/ — Long Fei hexapole STEP 中性格式
+# CAD_model/Long_fei_hexapole/STEP/ — Long Fei hexapole STEP 中性格式
 
 **用途**：Long Fei 六極半切 hexapole 的 STEP 匯出，供抽參數、COMSOL import、跨軟體交換。
 

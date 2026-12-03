@@ -1,4 +1,4 @@
-# CAD_model/long_fei/ — Long Fei 六極半切 hexapole 原始幾何（source of truth）
+# CAD_model/Long_fei_hexapole/ — Long Fei 六極半切 hexapole 原始幾何（source of truth）
 
 **用途**：Long Fei（Long 2016 dissertation）6 極**下極半切** hexapole 的 SolidWorks 原檔與 STEP；此 model 幾何的 source of truth。
 

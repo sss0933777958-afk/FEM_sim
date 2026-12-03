@@ -1,4 +1,4 @@
-# CAD_model/kuo_quadrupole/STEP/ — Kuo Quadrupole STEP 中性格式
+# CAD_model/Kuo_quadrupole/STEP/ — Kuo Quadrupole STEP 中性格式
 
 **用途**：Kuo Quadrupole 的 STEP 匯出，供解析尺寸（抽參數表）與跨軟體交換用。
 

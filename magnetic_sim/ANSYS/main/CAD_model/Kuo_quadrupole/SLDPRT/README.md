@@ -1,4 +1,4 @@
-# CAD_model/kuo_quadrupole/SLDPRT/ — Kuo Quadrupole SolidWorks 原檔
+# CAD_model/Kuo_quadrupole/SLDPRT/ — Kuo Quadrupole SolidWorks 原檔
 
 **用途**：Kuo 4-pole MEMS Quadrupole 的 SolidWorks 可編輯母檔（元件 + 組合件 + 縮小變體），幾何修改一律改這裡再重出 STEP。
 
