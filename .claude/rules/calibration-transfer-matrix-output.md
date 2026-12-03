@@ -1,7 +1,7 @@
 # 校正結果 PDF 的內容
 
 適用：
-- Flux：`matlab/Flux/{APDL/Calibration_using_FEM_modeling,Maxwell}/function/emit_results.m`（兩分支要同步）
+- Flux：`matlab/Flux/Maxwell/function/hexapole/emit_results.m`
 - Force：`matlab/Force/Maxwell/function/emit_force_results.m`
 
 ## Flux 印出項目（依序）

@@ -4,7 +4,7 @@
 
 **內容**：主線 `0.46mm_baseline.SLDPRT` + revision `0.46mm_baseline_V2.SLDPRT`…`_V10.SLDPRT`；變體 `0.46mm_20um.SLDPRT`、`0.67mm_baseline.SLDPRT`；原始件 `zhipeng.SLDPRT`。
 
-**資料來源 / 流向**：母檔 → STEP 匯出（`../STEP/` 目前為空，需要時再產）→ IGES pipeline。
+**資料來源 / 流向**：母檔 → STEP 匯出（`../STEP/` 目前為空，需要時再產）→ Maxwell。
 
 **命名 / 慣例**：`0.46mm` / `0.67mm` = 極尖距變體，`_V*` = 設計修訂，`_20um` = tip 圓角變體；`zhipeng` 為原作者原始件名。
 

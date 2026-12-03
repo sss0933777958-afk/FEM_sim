@@ -108,3 +108,6 @@ magnetic_sim/ANSYS/main/temp_figures/
 /toolbox.ignore
 /resources/project/
 /.gitattributes
+
+# Draft figures (iteration area, see .claude/rules/figure-style.md)
+**/figures/**/_draft/

@@ -5,7 +5,7 @@
 ## 結構
 ```
 reference/
-├── workflows/                ← ★ 流程 SOP（cad-export / apdl-fem-run / charge-model-fit / …）
+├── workflows/                ← ★ 流程 SOP（cad-export / field-plot / …）
 │                               入口見 workflows/README.md
 ├── Question/                 ← 待討論 / 待辦的研究問題（每題一份 .md）
 ├── charge_model_fitting/     ← 電荷模型擬合推導（fitting_derivation / general / <model>/）

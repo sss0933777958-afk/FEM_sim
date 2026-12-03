@@ -1,7 +1,7 @@
 # FEM Simulation Workspace
 
 `FEM_sim/` 是 FEM 模擬容器，session 一律開在這個根目錄。**本檔是全 repo 唯一的 CLAUDE.md。**
-活躍工作全在 `magnetic_sim/ANSYS/main/`（下稱 `main/`），求解器有 APDL 與 Maxwell 兩條線。
+活躍工作全在 `magnetic_sim/ANSYS/main/`（下稱 `main/`），求解器只用 Maxwell（APDL 線已停用並刪除）。
 `magnetic_sim/ANSYS/backup/` 是歸檔，活躍程式不得依賴它。
 
 ## 🔒 鐵則
@@ -16,26 +16,35 @@
 
 | 資料夾 | 放什麼 |
 |---|---|
-| `CAD_model/<model>/` | SolidWorks 原檔 + STEP（幾何 **source of truth**） |
-| `model_check/<model>/` | 交付檢查用的 mm STEP |
-| `apdl/<model>/{geom,mesh,sim,postproc}/` | APDL deck |
-| `ANSYS_data/<model>/{data,db}/` | APDL 輸出：`.dat` 場、`.db` 模型；每個 model 有 `RESULTS_MAP.md` |
-| `matlab/Flux/{APDL/Calibration_using_FEM_modeling,Maxwell}/` | 磁場校正（電流版 / 電壓版） |
-| `matlab/Force/{APDL/Calibration_using_FEM_modeling,Maxwell}/` | 力模型校正 |
-| `figures/` | 論文圖與其繪圖腳本（`paper_fig/`、`paper_fig_plot/`） |
+| `CAD_model/<CAD 名>/{SLDPRT,STEP}/` | SolidWorks 原檔 + STEP（幾何 **source of truth**） |
+| `matlab/Flux/Maxwell/` | 磁場校正（電流版 / 電壓版） |
+| `matlab/Force/Maxwell/` | 力模型校正與反模型分析 |
+| `Paper_figures/` | 論文圖與其繪圖腳本（`paper_fig/`、`paper_fig_plot/`）、`doc/`、`draw_io/` |
 | `reference/` | LaTeX 原稿 + PDF + 論文 |
 
-MATLAB 校正包結構：`config/`（模型設定）、`function/` + `main/`（校正求解）、`data/`（校正結果 `.mat`，只留最終定案版）、`results/`（PDF）、`utils/scripts/<model>/`（額外計算的腳本）、`utils/data/<model>/`（額外計算的結果；Flux/Maxwell、Force/Maxwell 已依模型分夾，兩個 APDL 包是 `utils/<model>/`）、`plot/`（只畫圖）、`figures/<model>/<極型>/`（Maxwell 兩包依極型分 `hexapole`、`single_pole`、`pair_pole`，不分 current / voltage；APDL 兩包是 `{current,voltage}/`）。與校正無關的分析一律走 `utils/scripts/<model>` → `utils/data/<model>` → `plot`，不另開暫存資料夾。
+模型名稱：`CAD_model/` 與 `matlab/` 用不同名稱，指同一個物理模型：
 
-Maxwell 專案在 repo 外：`D:\Maxwell_sim\<model>\{cad,project,scripts,export,materials}\`（`export/` 是匯出的 `.fld` 場）。
+| `CAD_model/` | `matlab/`（config、data、utils、figures 的 `<model>`） |
+|---|---|
+| `Long_fei_hexapole` | `long2016_hexapole_halfcut` |
+| `Zhi_Peng_hexapole` | `zhi_peng` |
+| `NTU_hexapole` | `NTU_hexapole` |
+| `hung_hexapole` | `hung_hexapole` |
+| `Single_pole` | `Single_pole` |
+| `Kuo_quadrupole` | （尚無） |
+
+MATLAB 校正包結構：`config/`（模型設定）、`function/` + `main/`（校正求解）、`data/`（校正結果 `.mat`，只留最終定案版；Force/Maxwell 改放定案圖的資料 `<圖名>.mat`）、`results/`（PDF）、`utils/scripts/<model>/`（額外計算的腳本）、`utils/data/<model>/`（額外計算的結果）、`plot/`（只畫圖）、`figures/<model>/<極型>/`（依極型分 `hexapole`、`single_pole`、`pair_pole`，不分 current / voltage；草稿圖放 `figures/<model>/_draft/`，不進 git，定案流程見 `figure-style.md`）。與校正無關的分析一律走 `utils/scripts/<model>` → `utils/data/<model>` → `plot`，不另開暫存資料夾。
+
+**新類別與案例（Flux、Force 都照做）**：以後新的類別（模型）與其案例一律照此流程（新增資料夾本身仍須先問）：場資料 `D:\Maxwell_sim\<類別>\export\<案例>\` → 設定 `Flux/Maxwell/config/<類別>/<案例>/mt_constants.m`（一案例一夾，Force 共用）→ 沿用既有 `main/`，頂部 `MODEL = <類別>`、`GEOM = <案例>` 切換，不另開 main → 結果 `data/<類別>/.mat/`（不分案例子夾，靠檔名中的 `<案例>` 區分）→ PDF `results/<類別>/{single,eighteen}/`（檔名帶 `<案例>`）→ 圖 `figures/<類別>/<極型>/`。
+
+Maxwell 專案在 repo 外：`D:\Maxwell_sim\<model>\{cad,project,scripts,export,materials}\`（`export/` 是匯出的 `.fld` 場）。**本專案的校正資料一律從 `D:\Maxwell_sim\<model>\export\<類別>\` 讀取**（`<類別>` = 該模型的案例子夾，如 long2016 的 `gap(100um)`、NTU 的 `single_pole`）。
 
 資料流：
 
 ```
-CAD_model (STEP) ─┬─ apdl deck → MAPDL → ANSYS_data/*.dat ─────────┐
-                  └─ D:\Maxwell_sim project → AEDT → export/*.fld ──┤
-                                                                    ↓
-              matlab/{Flux,Force}/…/main → data/*.mat → utils → plot → figures/*.png、results/*.pdf
+CAD_model (STEP) → D:\Maxwell_sim project → AEDT → export/*.fld
+                                                     ↓
+   matlab/{Flux,Force}/Maxwell/main → data/*.mat → utils → plot → figures/*.png、results/*.pdf
 ```
 
 ## Quick Triggers（動手前先讀全文）
@@ -44,7 +53,6 @@ CAD_model (STEP) ─┬─ apdl deck → MAPDL → ANSYS_data/*.dat ────
 
 | 觸發 | 規則檔 |
 |---|---|
-| 清 db / 清 sim 副產物 / 清 ANSYS results / 磁碟滿 | `ansys-db-cleanup.md`（`geom/` 整層刪、`mesh/` 保主 `.db`+主 log、`sim/` 再加主 `.rmg`；**刪 `geom/` 前必先掃 >100MB 的錯置網格 db**；保留白名單、強制 dry-run 與使用者批准） |
 | 動校正包的結構 / 輸出 / 座標系 / 編號 / 單位 | `calibration-shared-structure.md`（結構凍結、改先問）、`calibration-transfer-matrix-output.md`、`actuator-frame.md`、`pole-coil-numbering.md`、`unit-reference.md` |
 | 畫圖 / 改圖 / 調字級 | `figure-style.md` |
 | 寫 / 改任何 `plot/**` 腳本 | `plot-scripts-pure.md`（只准 load `.mat` → 畫圖） |
@@ -53,10 +61,6 @@ CAD_model (STEP) ─┬─ apdl deck → MAPDL → ANSYS_data/*.dat ────
 | 想複製一支腳本做變體 | `modify-existing-files.md`（改現有那支） |
 | 照文件寫 / 改腳本 | `doc-symbols.md`（變數、欄位、註解一律用文件符號） |
 | 腳本需要模型常數 / 看到 `addpath(backup)` | `no-backup-data.md`（一律走 `model_config(...)`） |
-
-## ANSYS 可用性
-
-執行 MAPDL 前先確認路徑存在：`G:\ANSYS Inc\v252\ansys\bin\winx64\MAPDL.exe`。不存在就先搜尋其他磁碟再跑。
 
 ## Hexapole Design Constraints (Mandatory)
 
@@ -70,31 +74,20 @@ These constraints apply to ALL hexapole designs in this repo. They are non-negot
    - Lower poles at 0, 120, 240 deg; Upper poles at 60, 180, 300 deg
 
 ## Rules
-- 6 Coil scripts are synchronized: only `CURR_ARRAY` values differ (one coil = 1, rest = 0)
 - All code comments in English; explanations to user in Traditional Chinese
-- Mark all APDL changes with `[ADDED]` or `[MODIFIED]` comments
-- Always verify `D,ALL,MAG,0` boundary condition exists before `/SOLU`
-- Preserve original commented-out code (prefixed `!****`) unless asked to remove
-- Use tab indentation matching original style
 
 ## Prohibitions
-- NEVER commit ANSYS output files (*.rst, *.db, *.full, etc.)
-- NEVER change geometry parameters without explicit user approval
-- NEVER modify element types (SOLID96, SOURC36) or material properties without approval
-- NEVER remove boundary condition section (`[ADDED]` block near line 500)
-- NEVER 跑任何 db / sim 清理（rm intermediates / rm result dir）前未先讀 `.claude/rules/ansys-db-cleanup.md` 全文；違反 = 違規
-- NEVER 刪 `db/geom/` 前未先掃「>100MB 的 .db」——那是錯置的**網格** db（孤本、含指紋基準網格），必須先搬進 `db/mesh/`
-- NEVER 寫 `rm -f <jobname>*` 清 ANSYS 檔（會連主 `.rmg` + `.db` 一起刪）——用規則裡的針對性 pattern
+- NEVER change geometry parameters or material properties without explicit user approval
 - NEVER change alpha (54.74 deg) or the R_norm_xy / R_norm_z formulas
 - NEVER produce a pole configuration that violates pair-axis orthogonality
 
 ## Notation Standard
 All symbols and terms follow Fei Long's 2016 dissertation (B, Phi, q, K_I, rho, R_a, g_I, N_c, ...).
 
-- Use **paper pole names** (P1-P6) in all user-facing text, figures, and discussion; APDL coil indices (1-6) only in APDL code and raw data context
-- **Coil → pole mapping is PER-MODEL, not a global rule** — it is each deck's build order, not physics.
+- Use **paper pole names** (P1-P6) in all user-facing text, figures, and discussion; coil indices (1-6) only in simulation and raw data context
+- **Coil → pole mapping is PER-MODEL, not a global rule** — it is each model's build order, not physics.
   long2016 `[1,3,6,5,2,4]` / NTU `[1,3,6,5,2,4]` / **hung `identity`**; new models: identity (coil k = Pk).
   Never copy another model's map — see `.claude/rules/pole-coil-numbering.md`.
 - **禁用 "WP" 這個字眼**（使用者拍板 2026-08-06）：圖、軸標、圖例、註解、對話一律不用。那一點就叫**原點**（六極尖共球球心 = 繪圖座標原點），圖上以黑點標示、不加文字。既有檔不強制回溯清理，動到哪個檔就順手改。
 - Two meanings of rho: physical (500 um) vs fitted (900 um) — always clarify which
-- Units: ANSYS outputs Tesla; figures use mT（完整單位表見 `unit-reference.md`）
+- Units: Maxwell outputs Tesla; figures use mT（完整單位表見 `unit-reference.md`）
